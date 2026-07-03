@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FIFA Analytics Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+:root{
+    --bg:#050816;
+    --cyan:#00F5FF;
+    --blue:#2563EB;
+    --card:rgba(255,255,255,.05);
+    --text:#FFFFFF;
+    --secondary:#CBD5E1;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Background */
+
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 20% 20%,rgba(0,245,255,.12),transparent 35%),
+    radial-gradient(circle at 80% 70%,rgba(37,99,235,.12),transparent 35%);
+    z-index:-2;
+}
+
+/* Navbar */
+
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 8%;
+
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    font-size:1.7rem;
+    font-weight:800;
+    color:var(--cyan);
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+}
+
+.home-btn{
+    padding:12px 25px;
+    border-radius:30px;
+    background:linear-gradient(135deg,var(--cyan),var(--blue));
+    color:white !important;
+}
+
+/* Header */
+
+.hero{
+    padding-top:130px;
+    text-align:center;
+    padding-bottom:40px;
+}
+
+.hero h1{
+    font-size:3.5rem;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.hero span{
+    color:var(--cyan);
+}
+
+.hero p{
+    color:var(--secondary);
+    max-width:800px;
+    margin:auto;
+}
+
+/* KPI Cards */
+
+.kpi-grid{
+    width:85%;
+    margin:40px auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.kpi-card{
+    background:var(--card);
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+}
+
+.kpi-card h2{
+    color:var(--cyan);
+    font-size:2.5rem;
+}
+
+.kpi-card p{
+    color:var(--secondary);
+}
+
+/* Tableau Container */
+
+.dashboard-wrapper{
+    width:95%;
+    margin:auto;
+    padding-bottom:50px;
+}
+
+.dashboard-card{
+
+    background:var(--card);
+
+    border-radius:25px;
+
+    padding:25px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:
+    0 0 30px rgba(0,245,255,.08);
+}
+
+.dashboard-title{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.dashboard-title h2{
+    font-size:2rem;
+}
+
+.dashboard-title span{
+    color:var(--cyan);
+}
+
+/* Tableau Responsive */
+
+.tableauPlaceholder{
+    width:100% !important;
+}
+
+.tableauViz{
+    width:100% !important;
+}
+
+/* Footer */
+
+.footer{
+    text-align:center;
+    padding:30px;
+    border-top:1px solid rgba(255,255,255,.08);
+    color:var(--secondary);
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.3rem;
+}
+
+.navbar{
+    flex-direction:column;
+    gap:15px;
+}
+
+.nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        ⚽ FIFA Players Analysis
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/analytics" class="home-btn">
+            Analytics
+        </a>
+    </div>
+
+</nav>
+
+<section class="hero">
+
+    <h1>
+        FIFA Analytics
+        <span>Dashboard</span>
+    </h1>
+
+    <p>
+        Explore player ratings, club performance,
+        country analysis, wages, positions,
+        transfer values and football insights
+        through interactive Tableau visualizations.
+    </p>
+
+</section>
+
+<div class="kpi-grid">
+
+    <div class="kpi-card">
+        <h2>18K+</h2>
+        <p>Players</p>
+    </div>
+
+    <div class="kpi-card">
+        <h2>700+</h2>
+        <p>Clubs</p>
+    </div>
+
+    <div class="kpi-card">
+        <h2>160+</h2>
+        <p>Countries</p>
+    </div>
+
+    <div class="kpi-card">
+        <h2>100%</h2>
+        <p>Interactive Analytics</p>
+    </div>
+
+</div>
+
+<div class="dashboard-wrapper">
+
+    <div class="dashboard-card">
+
+        <div class="dashboard-title">
+
+            <h2>
+                Interactive Tableau
+                <span>Dashboard</span>
+            </h2>
+
+        </div>
+
+        <div class='tableauPlaceholder'
+             id='viz1783100517748'
+             style='position: relative'>
+
+            <noscript>
+                <a href='#'>
+                    <img alt='Dashboard'
+                    src='https://public.tableau.com/static/images/Bo/Book1_cleaned/Dashboard2/1.png'
+                    style='border:none'/>
+                </a>
+            </noscript>
+
+            <object class='tableauViz' style='display:none;'>
+
+                <param name='host_url'
+                value='https%3A%2F%2Fpublic.tableau.com%2F' />
+
+                <param name='embed_code_version'
+                value='3' />
+
+                <param name='site_root'
+                value='' />
+
+                <param name='name'
+                value='Book1_cleaned/Dashboard2' />
+
+                <param name='tabs'
+                value='no' />
+
+                <param name='toolbar'
+                value='yes' />
+
+                <param name='display_count'
+                value='no' />
+
+                <param name='language'
+                value='en-US' />
+
+            </object>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="footer">
+    © 2026 FIFA Players Analysis | Flask • Tableau • Analytics
+</footer>
+
+<script>
+
+var divElement =
+document.getElementById('viz1783100517748');
+
+var vizElement =
+divElement.getElementsByTagName('object')[0];
+
+if(window.innerWidth > 1200){
+    vizElement.style.width = '1700px';
+    vizElement.style.height = '1100px';
+}
+else{
+    vizElement.style.width = '100%';
+    vizElement.style.height = '900px';
+}
+
+var scriptElement =
+document.createElement('script');
+
+scriptElement.src =
+'https://public.tableau.com/javascripts/api/viz_v1.js';
+
+vizElement.parentNode.insertBefore(
+scriptElement,
+vizElement
+);
+
+</script>
+
+</body>
+</html>
